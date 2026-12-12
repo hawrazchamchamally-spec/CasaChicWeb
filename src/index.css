@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+}
+
+html.dark {
+  color-scheme: dark;
+  background-color: #020617;
+  color: #f8fafc;
+}
+
+html.light {
+  color-scheme: light;
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+body {
+  background-color: inherit;
+  color: inherit;
+}
+
+/* Base input and form controls contrast across the app */
+input, select, textarea {
+  color: inherit;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  color-scheme: dark;
+}
+
+.light input,
+.light select,
+.light textarea {
+  color-scheme: light;
+}
+
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #94a3b8;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b;
+}
+
+/* Fix date picker calendar icon color in Chromium / Webkit */
+.light input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.2);
+  cursor: pointer;
+}
+
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+  cursor: pointer;
+}
+
+/* Ensure strong contrast in light theme for table headers */
+.light thead th {
+  color: #334155;
+}
+
+@layer base {
+  body, * {
+    font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+    -moz-font-feature-settings: "lnum" 1, "tnum" 1;
+    -webkit-font-feature-settings: "lnum" 1, "tnum" 1;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+  }
+  
+  /* Custom scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.3);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(156, 163, 175, 0.5);
+  }
+}
+
+/* Print styles for thermal POS receipts, A4 invoices, and comprehensive reports */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 10mm;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+  
+  .print-area, .print-area *,
+  .print-report-container, .print-report-container * {
+    visibility: visible;
+  }
+  
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 10px;
+    color: #000 !important;
+    background: #fff !important;
+  }
+
+  /* Multi-page Comprehensive A4 Report Layout */
+  .print-report-container {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+
+  .print-report-container table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .print-report-container thead {
+    display: table-header-group !important;
+  }
+
+  .print-report-container tr {
+    page-break-inside: avoid !important;
+  }
+
+  .print-report-container tfoot {
+    display: table-footer-group !important;
+  }
+
+  .print-break-inside-avoid {
+    page-break-inside: avoid !important;
+  }
+  
+  /* Remove shadows, borders and dark mode backgrounds during print */
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Modal Overlay & Offset Safety Fixes */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  padding-top: 5rem; /* 80px Top Safety Margin - Protects Header/Navbar */
+  padding-bottom: 2rem;
+  overflow-y: auto;
+}
+
+/* Glassmorphism utility classes */
+.glass-panel {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.light .glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.light .glass-card {
+  background: linear-gradient(135deg, rgba(241, 245, 249, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%);
+  border: 1px solid rgba(203, 213, 225, 0.6);
+}
+
+/* Animations */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.03); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+/* Table formatting rules for category/supplier text overflow and financial numbers */
+.table-cell-category {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table-cell-financial {
+  white-space: nowrap;
+  padding-left: 12px;
+  padding-right: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive Table Container & Global Horizontal Scroll Rules */
+.table-responsive-container {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  display: block;
+}
+
+.table-responsive-container::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.table-responsive-container::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 8px;
+}
+
+.table-responsive-container::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.4);
+  border-radius: 8px;
+}
+
+.table-responsive-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.7);
+}
+
+.table-responsive-container table {
+  width: 100%;
+  min-width: 100%;
+  border-collapse: collapse;
+}
+
+.table-responsive-container th,
+.table-responsive-container td {
+  white-space: nowrap;
+  padding: 10px 12px;
+}
+
