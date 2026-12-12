@@ -1,70 +1,68 @@
 @import "tailwindcss";
-
-:root {
-  color-scheme: light dark;
-}
-
-html.dark {
-  color-scheme: dark;
-  background-color: #020617;
-  color: #f8fafc;
-}
-
-html.light {
-  color-scheme: light;
-  background-color: #f1f5f9;
-  color: #0f172a;
-}
-
-body {
-  background-color: inherit;
-  color: inherit;
-}
-
-/* Base input and form controls contrast across the app */
-input, select, textarea {
-  color: inherit;
-}
-
-.dark input,
-.dark select,
-.dark textarea {
-  color-scheme: dark;
-}
-
-.light input,
-.light select,
-.light textarea {
-  color-scheme: light;
-}
-
-.light input::placeholder,
-.light textarea::placeholder {
-  color: #94a3b8;
-}
-
-.dark input::placeholder,
-.dark textarea::placeholder {
-  color: #64748b;
-}
-
-/* Fix date picker calendar icon color in Chromium / Webkit */
-.light input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(0.2);
-  cursor: pointer;
-}
-
-.dark input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(0.8);
-  cursor: pointer;
-}
-
-/* Ensure strong contrast in light theme for table headers */
-.light thead th {
-  color: #334155;
-}
+@source "../index.html";
+@source "./**/*.{js,ts,jsx,tsx}";
 
 @layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+
+  html.light {
+    color-scheme: light;
+    background-color: #e6e8e6;
+    color: #0f172a;
+  }
+
+  body {
+    background-color: inherit;
+    color: inherit;
+    margin: 0;
+  }
+
+  .dark input,
+  .dark select,
+  .dark textarea {
+    color-scheme: dark;
+  }
+
+  .light input,
+  .light select,
+  .light textarea {
+    color-scheme: light;
+  }
+
+  .light input::placeholder,
+  .light textarea::placeholder {
+    color: #64748b;
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: #94a3b8;
+  }
+
+  /* Fix date picker calendar icon color in Chromium / Webkit */
+  .light input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.2);
+    cursor: pointer;
+  }
+
+  .dark input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
+    cursor: pointer;
+  }
+
+  /* Ensure strong contrast in light theme for table headers */
+  .light thead th {
+    color: #334155;
+  }
+
   body, * {
     font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
     font-variant-numeric: tabular-nums lining-nums;

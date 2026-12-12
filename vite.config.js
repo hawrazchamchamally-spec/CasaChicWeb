@@ -1,21 +1,22 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 
+// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
-  server: {
-    host: true,
-    allowedHosts: [
-      'casachicweb.onrender.com',
-      '.onrender.com'
-    ]
+  base: '/',
+  envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+    cssTarget: 'chrome90',
   },
-  preview: {
+  plugins: [
+    react(),
+    tailwindcss(),
+  ],
+  server: {
+    port: 5173,
     host: true,
-    allowedHosts: [
-      'casachicweb.onrender.com',
-      '.onrender.com'
-    ]
   }
-}
-)
+})
